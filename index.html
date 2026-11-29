@@ -648,49 +648,50 @@
         // ★★★ 2. KARTOCHKALAR RO'YXATI (YANGI QATOR QO'SHSANGIZ AVTOMAT KARTOCHKA CHIQADI) ★★★
         // =========================================================================
         const MAVZULAR_21_ROYXATI = [
-            "1-mavzu: Iqtisodiyotga kirish. Ehtiyojlar va resurslar cheklanganligi",
-            "2-mavzu: Muqobil qiymat va Ishlab chiqarish imkoniyatlari egri chizig'i (PPF)",
-            "3-mavzu: Iqtisodiy tizimlar va mulkchilik shakllari",
-            "4-mavzu: Bozor mexanizmi: Talab va Taklif qonuni hamda muvozanat narx",
-            "5-mavzu: Talab va taklif elastikligi (Narx, daromad va kesishgan elastiklik)",
-            "6-mavzu: Iste'molchi xulq-atvori: Umumiy va chekli naflilik (TU, MU)",
-            "7-mavzu: Korxona xarajatlari (FC, VC, TC, MC) va foyda maksimizatsiyasi",
-            "8-mavzu: Raqobat turlari: Mukammal raqobat, Monopoliya va Oligopoliya",
-            "9-mavzu: Ishlab chiqarish omillari bozori: Ish haqi, Renta va Foiz",
-            "10-mavzu: Milliy hisoblar tizimi: Nominal va Real YaIM (GDP) hamda deflyator",
-            "11-mavzu: Yalpi talab (AD) va Yalpi taklif (AS) makroiqtisodiy muvozanati",
-            "12-mavzu: Iste'mol funksiyasi (MPC, MPS) va Keyns xarajatlar multiplikatori",
-            "13-mavzu: Iqtisodiy sikllar, Ishsizlik turlari va Ouken qonuni masalalari",
-            "14-mavzu: Pul muomalasi qonuni, Fisher tenglamasi (MV=PQ) va Inflyatsiya",
-            "15-mavzu: Bank tizimi, Markaziy bank siyosati va pul multiplikatori",
-            "16-mavzu: Davlat byudjeti, Soliq tizimi va Laffer egri chizig'i",
-            "17-mavzu: Daromadlar tengsizligi, Lorens egri chizig'i va Jini koeffitsienti",
-            "18-mavzu: Xalqaro savdo: Mutlaq va qiyosiy ustunlik hamda bojxona tariflari",
-            "19-mavzu: Valyuta kurslari, Xarid qobiliyati pariteti va To'lov balansi",
-            "20-mavzu: Qimmatli qog'ozlar bozori (Aksiya, Obligatsiya), Menejment va Marketing",
-            "21-mavzu: Attestatsiya blok imtihoni (kompleks iqtisodiy sinov 2027)"
+            "1-mavzu: Iqtisodiyotga kirish. Ehtiyojlar va resurslar cheklanganligi",                  // Kaliti: 'topic_0'
+            "2-mavzu: Muqobil qiymat va Ishlab chiqarish imkoniyatlari egri chizig'i (PPF)",          // Kaliti: 'topic_1'
+            "3-mavzu: Iqtisodiy tizimlar va mulkchilik shakllari",                                    // Kaliti: 'topic_2'
+            "4-mavzu: Bozor mexanizmi: Talab va Taklif qonuni hamda muvozanat narx",                  // Kaliti: 'topic_3'
+            "5-mavzu: Talab va taklif elastikligi (Narx, daromad va kesishgan elastiklik)",           // Kaliti: 'topic_4'
+            "6-mavzu: Iste'molchi xulq-atvori: Umumiy va chekli naflilik (TU, MU)",                   // Kaliti: 'topic_5'
+            "7-mavzu: Korxona xarajatlari (FC, VC, TC, MC) va foyda maksimizatsiyasi",                // Kaliti: 'topic_6'
+            "8-mavzu: Raqobat turlari: Mukammal raqobat, Monopoliya va Oligopoliya",                  // Kaliti: 'topic_7'
+            "9-mavzu: Ishlab chiqarish omillari bozori: Ish haqi, Renta va Foiz",                     // Kaliti: 'topic_8'
+            "10-mavzu: Milliy hisoblar tizimi: Nominal va Real YaIM (GDP) hamda deflyator",           // Kaliti: 'topic_9'
+            "11-mavzu: Yalpi talab (AD) va Yalpi taklif (AS) makroiqtisodiy muvozanati",              // Kaliti: 'topic_10'
+            "12-mavzu: Iste'mol funksiyasi (MPC, MPS) va Keyns xarajatlar multiplikatori",            // Kaliti: 'topic_11'
+            "13-mavzu: Iqtisodiy sikllar, Ishsizlik turlari va Ouken qonuni masalalari",              // Kaliti: 'topic_12'
+            "14-mavzu: Pul muomalasi qonuni, Fisher tenglamasi (MV=PQ) va Inflyatsiya",               // Kaliti: 'topic_13'
+            "15-mavzu: Bank tizimi, Markaziy bank siyosati va pul multiplikatori",                    // Kaliti: 'topic_14'
+            "16-mavzu: Davlat byudjeti, Soliq tizimi va Laffer egri chizig'i",                        // Kaliti: 'topic_15'
+            "17-mavzu: Daromadlar tengsizligi, Lorens egri chizig'i va Jini koeffitsienti",           // Kaliti: 'topic_16'
+            "18-mavzu: Xalqaro savdo: Mutlaq va qiyosiy ustunlik hamda bojxona tariflari",            // Kaliti: 'topic_17'
+            "19-mavzu: Valyuta kurslari, Xarid qobiliyati pariteti va To'lov balansi",                // Kaliti: 'topic_18'
+            "20-mavzu: Qimmatli qog'ozlar bozori (Aksiya, Obligatsiya), Menejment va Marketing",      // Kaliti: 'topic_19'
+            "21-mavzu: Attestatsiya blok imtihoni (kompleks iqtisodiy sinov 2027)"                    // Kaliti: 'topic_20'
         ];
 
         const ATTESTATSIYA_15_ROYXATI = [
-            "1.1. Iqtisodiy nazariya asoslari, ehtiyojlar va PPF egri chizig'i",
-            "1.2. Iqtisodiy tizimlar, mulkchilik va bozor infratuzilmasi",
-            "2.1. Talab va taklif qonuni, bozor muvozanati va taqchillik",
-            "2.2. Talab va taklif elastikligi hamda iste'molchi nafliligi",
-            "2.3. Korxona xarajatlari, amortizatsiya, tannarx va foyda",
-            "3.1. Raqobat va monopoliya, bozor tuzilmalari tahlili",
-            "3.2. Ishlab chiqarish omillari bozori: Ish haqi, renta va foiz",
-            "4.1. Milliy hisoblar tizimi: YaIM (GDP), YaMD va deflyator",
-            "4.2. Makroiqtisodiy muvozanat (AD-AS) va Keyns multiplikatori",
-            "4.3. Iqtisodiy sikllar, ishsizlik darajasi va Ouken qonuni",
-            "5.1. Pul muomalasi (Fisher tenglamasi), inflyatsiya va bank multiplikatori",
-            "5.2. Davlat byudjeti, soliq tizimi, Laffer va Lorens egri chiziqlari",
-            "6.1. Tadbirkorlik faoliyati, menejment, marketing va biznes-reja",
-            "6.2. Qimmatli qog'ozlar bozori: Aksiya kursi, obligatsiya va dividend",
-            "7.1. Jahon iqtisodiyoti, xalqaro savdo, valyuta kursi va to'lov balansi"
+            "1.1. Iqtisodiy nazariya asoslari, ehtiyojlar va PPF egri chizig'i",                      // Kaliti: 'spec_0'
+            "1.2. Iqtisodiy tizimlar, mulkchilik va bozor infratuzilmasi",                            // Kaliti: 'spec_1'
+            "2.1. Talab va taklif qonuni, bozor muvozanati va taqchillik",                            // Kaliti: 'spec_2'
+            "2.2. Talab va taklif elastikligi hamda iste'molchi nafliligi",                           // Kaliti: 'spec_3'
+            "2.3. Korxona xarajatlari, amortizatsiya, tannarx va foyda",                              // Kaliti: 'spec_4'
+            "3.1. Raqobat va monopoliya, bozor tuzilmalari tahlili",                                  // Kaliti: 'spec_5'
+            "3.2. Ishlab chiqarish omillari bozori: Ish haqi, renta va foiz",                         // Kaliti: 'spec_6'
+            "4.1. Milliy hisoblar tizimi: YaIM (GDP), YaMD va deflyator",                             // Kaliti: 'spec_7'
+            "4.2. Makroiqtisodiy muvozanat (AD-AS) va Keyns multiplikatori",                          // Kaliti: 'spec_8'
+            "4.3. Iqtisodiy sikllar, ishsizlik darajasi va Ouken qonuni",                             // Kaliti: 'spec_9'
+            "5.1. Pul muomalasi (Fisher tenglamasi), inflyatsiya va bank multiplikatori",             // Kaliti: 'spec_10'
+            "5.2. Davlat byudjeti, soliq tizimi, Laffer va Lorens egri chiziqlari",                   // Kaliti: 'spec_11'
+            "6.1. Tadbirkorlik faoliyati, menejment, marketing va biznes-reja",                       // Kaliti: 'spec_12'
+            "6.2. Qimmatli qog'ozlar bozori: Aksiya kursi, obligatsiya va dividend",                  // Kaliti: 'spec_13'
+            "7.1. Jahon iqtisodiyoti, xalqaro savdo, valyuta kursi va to'lov balansi"                 // Kaliti: 'spec_14'
         ];
 
         // =========================================================================
-        // ★★★ 3. UMUMIY STANDART SAVOLLAR (Maxsus savol kiritilmagan variantlarda chiqadi) ★★★
+        // ★★★ 3. ZAXIRA (STANDART) SAVOLLAR ★★★
+        // (Agar biror variant yoki mavzuga pastda alohida savol yozmasangiz, shu savollar chiqib turadi)
         // =========================================================================
         const STANDART_SAVOLLAR = [
             {
@@ -703,7 +704,7 @@
                     "C) Muvozanat narx P* = 30 bo'lib, 45 birlik ortiqchalik bo'ladi",
                     "D) Bozorda muvozanat saqlanadi (Qd = Qs = 120)"
                 ],
-                togriJavob: 0,
+                togriJavob: 0, // 0 = A, 1 = B, 2 = C, 3 = D
                 yechim: "1) P = 25 bo'lganda talab: Qd = 180 - 2(25) = 130.\n2) Taklif: Qs = -30 + 5(25) = 95.\n3) Taqchillik = 130 - 95 = 35 birlik."
             },
             {
@@ -735,38 +736,107 @@
         ];
 
         // =========================================================================
-        // ★★★ 4. HAR BIR VARIANT YOKI MAVZU UCHUN ALOHIDA SAVOLLAR BAZASI ★★★
+        // ★★★ 4. HAR BIR VARIANT VA MAVZUGA SAVOL QO'SHISH JOYI (ENG ASOSIY QISM) ★★★
         // =========================================================================
-        // QOIDA:
-        // - 35 talik variantlarga savol qo'shish uchun: 'var_1', 'var_2', ..., 'var_70' deb yozasiz.
-        // - 2027-yil mavzulariga savol qo'shish uchun: 'topic_0' (1-mavzu), 'topic_1' (2-mavzu)...
-        // - Attestatsiya bo'limlariga savol qo'shish uchun: 'spec_0' (1.1-bo'lim), 'spec_1' (1.2-bo'lim)...
-        // Ichiga nechta savol yozsangiz (masalan 5 ta, 20 ta yoki 35 ta), kartochkada avtomatik o'shancha savol chiqadi!
+        // QO'LLANMA:
+        // 1) 70 ta variantga savol qo'shish uchun: 'var_1', 'var_2', 'var_3' ... 'var_70' deb yozasiz.
+        // 2) 21 ta mavzuga savol qo'shish uchun: 'topic_0' (1-mavzu), 'topic_1' (2-mavzu) ... 'topic_20' (21-mavzu).
+        // 3) 15 ta attestatsiya bo'limiga savol qo'shish uchun: 'spec_0' (1.1-bo'lim), 'spec_1' (1.2-bo'lim) ... 'spec_14' (7.1-bo'lim).
+        // 4) Har birining ichiga nechta savol yozsangiz (3 ta, 10 ta yoki 35 ta), kartochka ustida avtomatik o'sha son (masalan "🔓 35 ta") chiqadi!
+        // 5) "togriJavob" qismida: 0 -> A javob, 1 -> B javob, 2 -> C javob, 3 -> D javob.
+        // =========================================================================
         const MAXSUS_SAVOLLAR_BAZASI = {
-            
-            // NAMUNA: 1-VARIANT SAVOLLARI ('var_1' ichiga 35 ta savol qo'shishingiz mumkin)
+
+            // -----------------------------------------------------------------
+            // ▶ 1-VARIANT SAVOLLARI ('var_1') — Shu yerga 35 tagacha savol qo'shing
+            // -----------------------------------------------------------------
             'var_1': [
-                ...STANDART_SAVOLLAR
-                // Shu yerga vergul qo'yib 4-savol, 5-savol... 35-savolgacha qo'shib ketaverasiz
+                {
+                    mavzu: "1.1. Iqtisodiyotga kirish",
+                    savol: "1-savol:Tovar bozorida talab funksiyasi Qd = 180 - 2P va taklif funksiyasi Qs = -30 + 5P ko'rinishida berilgan. Agar davlat tovar uchun P = 25 so'm miqdorida yuqori chegara narx belgilasa, bozorda qanday holat yuzaga keladi?",
+                    formula: "Qd = 180 - 2P  |  Qs = -30 + 5P\nBelgilangan narx: P = 25 so'm",
+                    variantlar: [
+                        "A) 35 birlik tovar taqchilligi (defitsit) yuzaga keladi",
+                        "B) 25 birlik tovar ortiqchaligi (profisit) yuzaga keladi",
+                        "C) Muvozanat narx P* = 30 bo'lib, 45 birlik ortiqchalik bo'ladi",
+                        "D) Bozorda muvozanat saqlanadi (Qd = Qs = 120)"
+                    ],
+                    togriJavob: 0,
+                    yechim: "1) P = 25 bo'lganda talab: Qd = 180 - 2(25) = 130.\n2) Taklif: Qs = -30 + 5(25) = 95.\n3) Taqchillik = 130 - 95 = 35 birlik."
+                },
+                {
+                    mavzu: "4.1. Milliy hisoblar tizimi (YaIM)",
+                    savol: "2-savol: Mamlakatda uy xo'jaliklari iste'mol xarajatlari (C) = 420 mlrd $, yalpi investitsiyalar (I) = 150 mlrd $, davlat xaridlari (G) = 130 mlrd $, eksport (X) = 85 mlrd $ va import (M) = 105 mlrd $ bo'lsa, YaIM hajmini aniqlang.",
+                    formula: "C = 420 | I = 150 | G = 130 | X = 85 | M = 105\nFormula: YaIM = C + I + G + (X - M)",
+                    variantlar: [
+                        "A) 700 mlrd dollar",
+                        "B) 680 mlrd dollar",
+                        "C) 720 mlrd dollar",
+                        "D) 890 mlrd dollar"
+                    ],
+                    togriJavob: 1,
+                    yechim: "Sof eksport: NX = 85 - 105 = -20 mlrd $.\nYaIM = 420 + 150 + 130 - 20 = 680 mlrd dollar."
+                },
+                {
+                    mavzu: "5.1. Pul muomalasi va Fisher tenglamasi",
+                    savol: "3-savol: Iqtisodiyotda real ishlab chiqarish hajmi (Q) 400 mlrd birlikni, narxlar darajasi (P) 1,5 ni va pulning aylanish tezligi (V) yiliga 5 martani tashkil etadi. Muomalada qancha pul massasi (M) zarur?",
+                    formula: "Fisher tenglamasi: M × V = P × Q\nQ = 400 | P = 1.5 | V = 5",
+                    variantlar: [
+                        "A) 150 mlrd pul birligi",
+                        "B) 120 mlrd pul birligi",
+                        "C) 100 mlrd pul birligi",
+                        "D) 160 mlrd pul birligi"
+                    ],
+                    togriJavob: 1,
+                    yechim: "M = (P × Q) / V = (1,5 × 400) / 5 = 120 mlrd pul birligi."
+                }
+                // Shu yerga vergul (,) qo'yib 4-savol, 5-savol ... 35-savolni qo'shib ketaverasiz
             ],
 
-            // NAMUNA: 2-VARIANT SAVOLLARI
+            // -----------------------------------------------------------------
+            // ▶ 2-VARIANT SAVOLLARI ('var_2')
+            // -----------------------------------------------------------------
             'var_2': [
+                {
+                    mavzu: "2.1. Talab va taklif",
+                    savol: "2-variant 1-savol matni shu yerga yoziladi...",
+                    formula: "",
+                    variantlar: [
+                        "A) Birinchi variant",
+                        "B) Ikkinchi variant",
+                        "C) Uchinchi variant",
+                        "D) To'rtinchi variant"
+                    ],
+                    togriJavob: 0,
+                    yechim: "2-variant 1-savol yechimi."
+                }
+            ],
+
+            // -----------------------------------------------------------------
+            // ▶ 3-VARIANT SAVOLLARI ('var_3')
+            // -----------------------------------------------------------------
+            'var_3': [
                 ...STANDART_SAVOLLAR
             ],
 
-            // NAMUNA: 1-MAVZU SAVOLLARI ('topic_0')
+            // -----------------------------------------------------------------
+            // ▶ 2027-YIL 1-MAVZU SAVOLLARI ('topic_0')
+            // -----------------------------------------------------------------
             'topic_0': [
                 ...STANDART_SAVOLLAR
             ],
 
-            // NAMUNA: 1.1-BO'LIM SAVOLLARI ('spec_0')
+            // -----------------------------------------------------------------
+            // ▶ ATTESTATSIYA 1.1-BO'LIM SAVOLLARI ('spec_0')
+            // -----------------------------------------------------------------
             'spec_0': [
                 ...STANDART_SAVOLLAR
             ]
+
+            // Qolgan variantlarni ham xuddi shu tarzda 'var_4': [ ... ], 'var_5': [ ... ] deb pastga qo'shib ketaverasiz!
         };
 
-        // Kerakli variant yoki mavzuning savollar ro'yxatini qaytaruvchi funksiya
+        // Tanlangan variant yoki mavzuning savollarini olib beruvchi funksiya
         function getQuizQuestions(key) {
             if (MAXSUS_SAVOLLAR_BAZASI[key] && MAXSUS_SAVOLLAR_BAZASI[key].length > 0) {
                 return MAXSUS_SAVOLLAR_BAZASI[key];
