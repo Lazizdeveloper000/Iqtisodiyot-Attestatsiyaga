@@ -628,15 +628,29 @@
         </div>
     </div>
 
+    <script id="backend-data" type="application/json">{{ backend_data | tojson }}</script>
     <script>
         // =========================================================================
-        // ★★★ 1. PREMIUM FOYDALANUVCHILAR RO'YXATI (TO'LOV QILGANLAR SHU YERGA) ★★★
+        // ★★★ 1. PREMIUM FOYDALANUVCHILAR RO'YXATI (app.py / premium_users.json dan) ★★★
         // =========================================================================
-        const PREMIUM_FOYDALANUVCHILAR = [
-            "dilshodtura1985",
-            "@Lazizbek456",
-            "123456789"
-        ];
+        let backendData = {
+            premium_users: ["dilshodtura1985", "@Lazizbek456", "123456789"],
+            mode: "auto"
+        };
+        try {
+            const rawBackend = document.getElementById('backend-data')?.textContent?.trim();
+            if (rawBackend && !rawBackend.startsWith('{{')) {
+                backendData = JSON.parse(rawBackend);
+            }
+        } catch (err) {
+            console.warn("Backend ma'lumotini o'qishda xatolik:", err);
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const appMode = (urlParams.get('mode') || backendData.mode || 'auto').toLowerCase();
+        const PREMIUM_FOYDALANUVCHILAR = Array.isArray(backendData.premium_users)
+            ? backendData.premium_users
+            : ["dilshodtura1985", "@Lazizbek456", "123456789"];
 
         // =========================================================================
         // ★★★ 2. SAVOLLAR BAZASI (YANGI SAVOLLARNI SHU YERGA QO'SHASIZ) ★★★
@@ -744,7 +758,7 @@
             return false;
         }
 
-        const isPremium = checkIsPremiumUser();
+        let isPremium = appMode === 'demo' ? false : checkIsPremiumUser();
 
         function applyPremiumUIState() {
             if (isPremium) {
@@ -760,6 +774,41 @@
                 document.getElementById('modalPlanBadge').textContent = "💎 Premium rejim (1 yilga faol)";
                 document.getElementById('modalPlanBadge').className = "mt-1 inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold";
                 document.getElementById('modalBuyPremiumBtn').classList.add('hidden');
+            } else {
+                document.getElementById('headerStatusBadge').textContent = "Demo";
+                document.getElementById('headerStatusBadge').className = "px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30";
+                document.getElementById('premiumPromoBanner').classList.remove('hidden');
+                document.getElementById('card1Badge').textContent = "🔓 1-mavzu ochiq";
+                document.getElementById('card2Badge').textContent = "🔓 1.1-bo'lim ochiq";
+                document.getElementById('card3Badge').textContent = "🔓 3 ta variant ochiq";
+                document.getElementById('topicsSubDesc').textContent = "Demo rejimda 1-mavzu ochiq. Qolgan 20 ta mavzuni ochish uchun Premiumga ulaning.";
+                document.getElementById('specsSubDesc').textContent = "Demo rejimda 1.1-bo'lim ochiq. Qolgan 14 ta bo'limni ochish uchun Premiumga ulaning.";
+                document.getElementById('variantsSubDesc').textContent = "60 daqiqa taymer • Demo rejimda 1, 2, 3-variantlar ochiq.";
+                document.getElementById('modalPlanBadge').textContent = "🔒 Demo rejim (1-mavzu va 3 ta variant)";
+                document.getElementById('modalPlanBadge').className = "mt-1 inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 text-[10px] font-bold";
+                document.getElementById('modalBuyPremiumBtn').classList.remove('hidden');
+            }
+        }
+
+        async function syncPremiumFromBackend() {
+            if (appMode === 'demo' || !tgApp || !tgApp.initData) return;
+            try {
+                const res = await fetch('/api/check-premium', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ initData: tgApp.initData })
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.verified) {
+                    isPremium = Boolean(data.isPremium);
+                    applyPremiumUIState();
+                    if (lastSection === 'topics' || lastSection === 'specs' || lastSection === 'variants') {
+                        openSection(lastSection);
+                    }
+                }
+            } catch (err) {
+                console.warn("Server bilan premium holatini sinxronlab bo'lmadi:", err);
             }
         }
 
@@ -1397,22 +1446,14 @@
         // Boshlang'ich yuklash
         applyPremiumUIState();
         syncProfileUI();
+        syncPremiumFromBackend();
 
-
-
-        // 2. Sayt ochilishi bilan Telegram oynasini kattalashtirish
-    window.addEventListener('DOMContentLoaded', () => {
-      if (window.Telegram && window.Telegram.WebApp) {
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand(); // Oynani vertikaliga maksimal kengaytirish
-
-        // Yangi Telegram versiyalarida (Desktop va Mobile) 2-rasmdagidek to'liq ekranga o'tkazish:
-        if (tg.requestFullscreen) {
-          tg.requestFullscreen();
-        }
-      }
-    });
+        // Sayt ochilishi bilan Telegram oynasini to'liq ekranga kengaytirish
+        window.addEventListener('DOMContentLoaded', () => {
+            if (tgApp && tgApp.requestFullscreen) {
+                tgApp.requestFullscreen();
+            }
+        });
     </script>
 </body>
 </html>
