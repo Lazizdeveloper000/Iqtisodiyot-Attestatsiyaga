@@ -201,7 +201,7 @@
                         </div>
                         <div onclick="openSection('variants')" class="cursor-pointer px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold flex items-center gap-2 transition-all">
                             <i class="ph-fill ph-trophy text-teal-300 text-base"></i>
-                            <span>35 talik imtihon: <strong>70 ta saralangan variant (60 daqiqa)</strong></span>
+                            <span>35 talik imtihon: <strong id="heroVariantPillText">70 ta saralangan variant (1 soat 30 daqiqa)</strong></span>
                         </div>
                     </div>
                 </div>
@@ -214,7 +214,7 @@
                         <span>💎 Premium foydalanish uchun — 69 900 so'm (1 yilga)</span>
                     </div>
                     <p class="text-xs text-amber-900/90 dark:text-amber-300/85 leading-relaxed">
-                        📌 Yopiq guruh, yangi demo testlar va video yechimlar — barcha 21 ta mavzu, 15 ta bo'lim va 70 ta variantga 1 yil to'liq kirish uchun Telegramdan <strong>@dilshodtura1985</strong> ga murojaat qiling.
+                        📌 Yopiq guruh, yangi demo testlar va video yechimlar — barcha mavzular, bo'limlar va variantlarga 1 yil to'liq kirish uchun Telegramdan <strong>@dilshodtura1985</strong> ga murojaat qiling.
                     </p>
                 </div>
                 <a href="https://t.me/dilshodtura1985" target="_blank" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shrink-0 shadow-md transition-all">
@@ -244,7 +244,7 @@
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-emerald-900/40 flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                        <span>Mavzularni tanlash (21 ta)</span>
+                        <span id="card1FooterLink">Mavzularni tanlash (21 ta)</span>
                         <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                     </div>
                 </div>
@@ -268,7 +268,7 @@
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-emerald-900/40 flex items-center justify-between text-xs font-bold text-amber-700 dark:text-amber-400">
-                        <span>Bo'limlarni tanlash (15 ta)</span>
+                        <span id="card2FooterLink">Bo'limlarni tanlash (15 ta)</span>
                         <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                     </div>
                 </div>
@@ -287,12 +287,12 @@
                         <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                             3. Attestatsiya 35 talik testlar
                         </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                            Har bir spetsifikatsiya mavzusi bo'yicha eng sifatli testlardan tuzilgan 70 ta saralangan variant. 60 daqiqa taymer, iqtisodiy kalkulyator va yechimlar tahlili.
+                        <p id="card3DescText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                            Har bir spetsifikatsiya mavzusi bo'yicha eng sifatli testlardan tuzilgan 70 ta saralangan variant. 1 soat 30 daqiqa taymer, iqtisodiy kalkulyator va yechimlar tahlili.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-emerald-900/40 flex items-center justify-between text-xs font-bold text-teal-700 dark:text-teal-400">
-                        <span>70 ta variant ro'yxati</span>
+                        <span id="card3FooterLink">70 ta variant ro'yxati</span>
                         <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                     </div>
                 </div>
@@ -303,8 +303,8 @@
         <div id="view-topics" class="hidden space-y-5">
             <div class="neo-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-emerald-600">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Mavzulashtirilgan 2027-yil testlari (21 ta mavzu)</h2>
-                    <p id="topicsSubDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Demo rejimda 1-mavzu ochiq. Qolgan 20 ta mavzuni ochish uchun Premiumga ulaning.</p>
+                    <h2 id="topicsMainHeader" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Mavzulashtirilgan 2027-yil testlari (21 ta mavzu)</h2>
+                    <p id="topicsSubDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Demo rejimda 1-mavzu ochiq. Qolgan mavzularni ochish uchun Premiumga ulaning.</p>
                 </div>
                 <button onclick="goHome()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-emerald-800 hover:bg-slate-100 dark:hover:bg-emerald-950 text-xs font-bold text-slate-700 dark:text-slate-200 shrink-0 cursor-pointer">← Ortga qaytish</button>
             </div>
@@ -315,8 +315,8 @@
         <div id="view-specs" class="hidden space-y-5">
             <div class="neo-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-amber-500">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Mavzulashtirilgan attestatsiya testlari (1.1 – 7.1)</h2>
-                    <p id="specsSubDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Demo rejimda 1.1-bo'lim ochiq. Qolgan 14 ta bo'limni ochish uchun Premiumga ulaning.</p>
+                    <h2 id="specsMainHeader" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Mavzulashtirilgan attestatsiya testlari (1.1 – 7.1)</h2>
+                    <p id="specsSubDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Demo rejimda 1.1-bo'lim ochiq. Qolgan bo'limlarni ochish uchun Premiumga ulaning.</p>
                 </div>
                 <button onclick="goHome()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-emerald-800 hover:bg-slate-100 dark:hover:bg-emerald-950 text-xs font-bold text-slate-700 dark:text-slate-200 shrink-0 cursor-pointer">← Ortga qaytish</button>
             </div>
@@ -327,8 +327,8 @@
         <div id="view-variants" class="hidden space-y-5">
             <div class="neo-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-teal-600">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Attestatsiya 35 talik testlar — 70 ta variant</h2>
-                    <p id="variantsSubDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">60 daqiqa taymer • Demo rejimda 1, 2, 3-variantlar ochiq.</p>
+                    <h2 id="variantsMainHeader" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Attestatsiya 35 talik testlar — 70 ta variant</h2>
+                    <p id="variantsSubDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">1 soat 30 daqiqa taymer • Demo rejimda 1, 2, 3-variantlar ochiq.</p>
                 </div>
                 <button onclick="goHome()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-emerald-800 hover:bg-slate-100 dark:hover:bg-emerald-950 text-xs font-bold text-slate-700 dark:text-slate-200 shrink-0 cursor-pointer">← Ortga qaytish</button>
             </div>
@@ -339,13 +339,13 @@
         <div id="view-quiz" class="hidden space-y-5">
             <div class="neo-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-emerald-600">
                 <div>
-                    <span id="quizContextBadge" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">60 daqiqa</span>
+                    <span id="quizContextBadge" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">1 soat 30 daqiqa</span>
                     <h2 id="quizHeaderTitle" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white mt-1">Test</h2>
                 </div>
                 <div class="flex items-center gap-2">
                     <div class="px-3.5 py-1.5 rounded-xl bg-pineDark text-white font-mono text-xs font-bold flex items-center gap-1.5 shadow-xs">
                         <i class="ph-fill ph-timer text-amber-400"></i>
-                        <span id="quizTimerText">60:00</span>
+                        <span id="quizTimerText">90:00</span>
                     </div>
                     <button onclick="restartCurrentQuiz()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold cursor-pointer">
                         🔄 Qayta ishlash
@@ -535,7 +535,7 @@
             <div>
                 <h3 id="lockedTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Ushbu bo'lim yopiq</h3>
                 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-                    Barcha <strong>21 ta mavzu</strong>, <strong>15 ta spetsifikatsiya bo'limi</strong> va <strong>70 ta variantni</strong> 1 yilga ochish uchun Premium obunani faollashtiring (<strong>69 900 so'm</strong>).
+                    Barcha <strong>mavzular</strong>, <strong>spetsifikatsiya bo'limlari</strong> va <strong>variantlarni</strong> 1 yilga ochish uchun Premium obunani faollashtiring (<strong>69 900 so'm</strong>).
                 </p>
             </div>
             <div class="p-3 rounded-xl bg-stone-100 dark:bg-emerald-950/70 text-[11px] font-mono text-slate-600 dark:text-emerald-300">
@@ -585,9 +585,8 @@
                 <button onclick="calcMem('MS')" class="calc-btn py-1.5 rounded-lg bg-slate-800/60 hover:bg-slate-700 text-slate-200 cursor-pointer">MS</button>
             </div>
 
-            <!-- Main Keypad Grid (4 Columns x 6 Rows — Windows Calculator Layout) -->
+            <!-- Main Keypad Grid -->
             <div class="grid grid-cols-4 gap-1.5 font-sans text-sm sm:text-base font-semibold">
-                <!-- Row 1 -->
                 <button onclick="calcUnary('percent')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#272B34] hover:bg-[#323743] text-slate-200 cursor-pointer">%</button>
                 <button onclick="calcClearEntry()" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#272B34] hover:bg-[#323743] text-slate-200 cursor-pointer">CE</button>
                 <button onclick="calcClearAll()" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#272B34] hover:bg-[#323743] text-slate-200 cursor-pointer">C</button>
@@ -595,31 +594,26 @@
                     <i class="ph-bold ph-backspace text-base"></i>
                 </button>
 
-                <!-- Row 2 -->
                 <button onclick="calcUnary('inv')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#272B34] hover:bg-[#323743] text-slate-200 cursor-pointer">¹/x</button>
                 <button onclick="calcUnary('sqr')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#272B34] hover:bg-[#323743] text-slate-200 cursor-pointer">x²</button>
                 <button onclick="calcUnary('sqrt')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#272B34] hover:bg-[#323743] text-slate-200 cursor-pointer">²√x</button>
                 <button onclick="calcSetOp('/')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#272B34] hover:bg-[#323743] text-sky-400 text-lg cursor-pointer">÷</button>
 
-                <!-- Row 3 -->
                 <button onclick="calcDigit('7')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">7</button>
                 <button onclick="calcDigit('8')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">8</button>
                 <button onclick="calcDigit('9')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">9</button>
                 <button onclick="calcSetOp('*')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#272B34] hover:bg-[#323743] text-sky-400 text-lg cursor-pointer">×</button>
 
-                <!-- Row 4 -->
                 <button onclick="calcDigit('4')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">4</button>
                 <button onclick="calcDigit('5')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">5</button>
                 <button onclick="calcDigit('6')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">6</button>
                 <button onclick="calcSetOp('-')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#272B34] hover:bg-[#323743] text-sky-400 text-lg cursor-pointer">−</button>
 
-                <!-- Row 5 -->
                 <button onclick="calcDigit('1')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">1</button>
                 <button onclick="calcDigit('2')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">2</button>
                 <button onclick="calcDigit('3')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">3</button>
                 <button onclick="calcSetOp('+')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#272B34] hover:bg-[#323743] text-sky-400 text-lg cursor-pointer">+</button>
 
-                <!-- Row 6 -->
                 <button onclick="calcUnary('sign')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">+/−</button>
                 <button onclick="calcDigit('0')" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">0</button>
                 <button onclick="calcDot()" class="calc-btn h-11 sm:h-12 rounded-xl bg-[#323640] hover:bg-[#3E4350] text-white cursor-pointer">,</button>
@@ -630,6 +624,18 @@
 
     <script>
         // =========================================================================
+        // ★★★ 0. ASOSIY SOZLAMALAR (VAQT VA VARIANTLAR SONINI SHU YERDAN O'ZGARTIRING) ★★★
+        // =========================================================================
+        const PLATFORM_SOZLAMALARI = {
+            imtihonVaqtiMatni: "1 soat 30 daqiqa", // Bosh sahifa va test tepasida chiqadigan matn
+            imtihonVaqtiDaqiqa: 90,               // Taymer necha daqiqadan orqaga sanashi (90 daqiqa = 1 soat 30 daqiqa)
+            variantlarSoni: 70,                   // 3-bo'limda nechta variant kartochkasi chiqishi (70 ta, 80 ta yoki 100 ta)
+            demoOchiqMavzular: 1,                 // Demo rejimda nechta 2027-yil mavzusi ochiq
+            demoOchiqBolimlar: 1,                 // Demo rejimda nechta attestatsiya bo'limi ochiq
+            demoOchiqVariantlar: 3                // Demo rejimda nechta 35 talik variant ochiq
+        };
+
+        // =========================================================================
         // ★★★ 1. PREMIUM FOYDALANUVCHILAR RO'YXATI (TO'LOV QILGANLAR SHU YERGA) ★★★
         // =========================================================================
         const PREMIUM_FOYDALANUVCHILAR = [
@@ -639,9 +645,54 @@
         ];
 
         // =========================================================================
-        // ★★★ 2. SAVOLLAR BAZASI (YANGI SAVOLLARNI SHU YERGA QO'SHASIZ) ★★★
+        // ★★★ 2. KARTOCHKALAR RO'YXATI (YANGI QATOR QO'SHSANGIZ AVTOMAT KARTOCHKA CHIQADI) ★★★
         // =========================================================================
-        const SAVOLLAR_BAZASI = [
+        const MAVZULAR_21_ROYXATI = [
+            "1-mavzu: Iqtisodiyotga kirish. Ehtiyojlar va resurslar cheklanganligi",
+            "2-mavzu: Muqobil qiymat va Ishlab chiqarish imkoniyatlari egri chizig'i (PPF)",
+            "3-mavzu: Iqtisodiy tizimlar va mulkchilik shakllari",
+            "4-mavzu: Bozor mexanizmi: Talab va Taklif qonuni hamda muvozanat narx",
+            "5-mavzu: Talab va taklif elastikligi (Narx, daromad va kesishgan elastiklik)",
+            "6-mavzu: Iste'molchi xulq-atvori: Umumiy va chekli naflilik (TU, MU)",
+            "7-mavzu: Korxona xarajatlari (FC, VC, TC, MC) va foyda maksimizatsiyasi",
+            "8-mavzu: Raqobat turlari: Mukammal raqobat, Monopoliya va Oligopoliya",
+            "9-mavzu: Ishlab chiqarish omillari bozori: Ish haqi, Renta va Foiz",
+            "10-mavzu: Milliy hisoblar tizimi: Nominal va Real YaIM (GDP) hamda deflyator",
+            "11-mavzu: Yalpi talab (AD) va Yalpi taklif (AS) makroiqtisodiy muvozanati",
+            "12-mavzu: Iste'mol funksiyasi (MPC, MPS) va Keyns xarajatlar multiplikatori",
+            "13-mavzu: Iqtisodiy sikllar, Ishsizlik turlari va Ouken qonuni masalalari",
+            "14-mavzu: Pul muomalasi qonuni, Fisher tenglamasi (MV=PQ) va Inflyatsiya",
+            "15-mavzu: Bank tizimi, Markaziy bank siyosati va pul multiplikatori",
+            "16-mavzu: Davlat byudjeti, Soliq tizimi va Laffer egri chizig'i",
+            "17-mavzu: Daromadlar tengsizligi, Lorens egri chizig'i va Jini koeffitsienti",
+            "18-mavzu: Xalqaro savdo: Mutlaq va qiyosiy ustunlik hamda bojxona tariflari",
+            "19-mavzu: Valyuta kurslari, Xarid qobiliyati pariteti va To'lov balansi",
+            "20-mavzu: Qimmatli qog'ozlar bozori (Aksiya, Obligatsiya), Menejment va Marketing",
+            "21-mavzu: Attestatsiya blok imtihoni (kompleks iqtisodiy sinov 2027)"
+        ];
+
+        const ATTESTATSIYA_15_ROYXATI = [
+            "1.1. Iqtisodiy nazariya asoslari, ehtiyojlar va PPF egri chizig'i",
+            "1.2. Iqtisodiy tizimlar, mulkchilik va bozor infratuzilmasi",
+            "2.1. Talab va taklif qonuni, bozor muvozanati va taqchillik",
+            "2.2. Talab va taklif elastikligi hamda iste'molchi nafliligi",
+            "2.3. Korxona xarajatlari, amortizatsiya, tannarx va foyda",
+            "3.1. Raqobat va monopoliya, bozor tuzilmalari tahlili",
+            "3.2. Ishlab chiqarish omillari bozori: Ish haqi, renta va foiz",
+            "4.1. Milliy hisoblar tizimi: YaIM (GDP), YaMD va deflyator",
+            "4.2. Makroiqtisodiy muvozanat (AD-AS) va Keyns multiplikatori",
+            "4.3. Iqtisodiy sikllar, ishsizlik darajasi va Ouken qonuni",
+            "5.1. Pul muomalasi (Fisher tenglamasi), inflyatsiya va bank multiplikatori",
+            "5.2. Davlat byudjeti, soliq tizimi, Laffer va Lorens egri chiziqlari",
+            "6.1. Tadbirkorlik faoliyati, menejment, marketing va biznes-reja",
+            "6.2. Qimmatli qog'ozlar bozori: Aksiya kursi, obligatsiya va dividend",
+            "7.1. Jahon iqtisodiyoti, xalqaro savdo, valyuta kursi va to'lov balansi"
+        ];
+
+        // =========================================================================
+        // ★★★ 3. UMUMIY STANDART SAVOLLAR (Maxsus savol kiritilmagan variantlarda chiqadi) ★★★
+        // =========================================================================
+        const STANDART_SAVOLLAR = [
             {
                 mavzu: "2.1. Talab va taklif muvozanati",
                 savol: "Tovar bozorida talab funksiyasi Qd = 180 - 2P va taklif funksiyasi Qs = -30 + 5P ko'rinishida berilgan. Agar davlat tovar uchun P = 25 so'm miqdorida yuqori chegara narx belgilasa, bozorda qanday holat yuzaga keladi?",
@@ -683,8 +734,48 @@
             }
         ];
 
+        // =========================================================================
+        // ★★★ 4. HAR BIR VARIANT YOKI MAVZU UCHUN ALOHIDA SAVOLLAR BAZASI ★★★
+        // =========================================================================
+        // QOIDA:
+        // - 35 talik variantlarga savol qo'shish uchun: 'var_1', 'var_2', ..., 'var_70' deb yozasiz.
+        // - 2027-yil mavzulariga savol qo'shish uchun: 'topic_0' (1-mavzu), 'topic_1' (2-mavzu)...
+        // - Attestatsiya bo'limlariga savol qo'shish uchun: 'spec_0' (1.1-bo'lim), 'spec_1' (1.2-bo'lim)...
+        // Ichiga nechta savol yozsangiz (masalan 5 ta, 20 ta yoki 35 ta), kartochkada avtomatik o'shancha savol chiqadi!
+        const MAXSUS_SAVOLLAR_BAZASI = {
+            
+            // NAMUNA: 1-VARIANT SAVOLLARI ('var_1' ichiga 35 ta savol qo'shishingiz mumkin)
+            'var_1': [
+                ...STANDART_SAVOLLAR
+                // Shu yerga vergul qo'yib 4-savol, 5-savol... 35-savolgacha qo'shib ketaverasiz
+            ],
+
+            // NAMUNA: 2-VARIANT SAVOLLARI
+            'var_2': [
+                ...STANDART_SAVOLLAR
+            ],
+
+            // NAMUNA: 1-MAVZU SAVOLLARI ('topic_0')
+            'topic_0': [
+                ...STANDART_SAVOLLAR
+            ],
+
+            // NAMUNA: 1.1-BO'LIM SAVOLLARI ('spec_0')
+            'spec_0': [
+                ...STANDART_SAVOLLAR
+            ]
+        };
+
+        // Kerakli variant yoki mavzuning savollar ro'yxatini qaytaruvchi funksiya
+        function getQuizQuestions(key) {
+            if (MAXSUS_SAVOLLAR_BAZASI[key] && MAXSUS_SAVOLLAR_BAZASI[key].length > 0) {
+                return MAXSUS_SAVOLLAR_BAZASI[key];
+            }
+            return STANDART_SAVOLLAR;
+        }
+
         // =====================================================
-        // 3. OQ / QORA GRADIENT REJIM BOSHQARUVI
+        // 5. OQ / QORA GRADIENT REJIM BOSHQARUVI
         // =====================================================
         function initTheme() {
             const savedTheme = localStorage.getItem('iq_theme_mode') || 'dark';
@@ -713,7 +804,7 @@
         initTheme();
 
         // =====================================================
-        // 4. TELEGRAM PROFIL VA PREMIUM TEKSHIRUVI
+        // 6. TELEGRAM PROFIL VA PREMIUM TEKSHIRUVI
         // =====================================================
         const tgApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
         let tgUser = {
@@ -746,17 +837,33 @@
 
         const isPremium = checkIsPremiumUser();
 
-        function applyPremiumUIState() {
+        function applyStaticTextsAndPremiumUI() {
+            const tCount = MAVZULAR_21_ROYXATI.length;
+            const sCount = ATTESTATSIYA_15_ROYXATI.length;
+            const vCount = PLATFORM_SOZLAMALARI.variantlarSoni;
+            const timeLabel = PLATFORM_SOZLAMALARI.imtihonVaqtiMatni;
+
+            document.getElementById('heroVariantPillText').textContent = `${vCount} ta saralangan variant (${timeLabel})`;
+            document.getElementById('card1FooterLink').textContent = `Mavzularni tanlash (${tCount} ta)`;
+            document.getElementById('card2FooterLink').textContent = `Bo'limlarni tanlash (${sCount} ta)`;
+            document.getElementById('card3FooterLink').textContent = `${vCount} ta variant ro'yxati`;
+            document.getElementById('card3DescText').textContent =
+                `Har bir spetsifikatsiya mavzusi bo'yicha eng sifatli testlardan tuzilgan ${vCount} ta saralangan variant. ${timeLabel} taymer, iqtisodiy kalkulyator va yechimlar tahlili.`;
+
+            document.getElementById('topicsMainHeader').textContent = `Mavzulashtirilgan 2027-yil testlari (${tCount} ta mavzu)`;
+            document.getElementById('variantsMainHeader').textContent = `Attestatsiya 35 talik testlar — ${vCount} ta variant`;
+            document.getElementById('variantsSubDesc').textContent = `${timeLabel} taymer • Demo rejimda dastlabki ${PLATFORM_SOZLAMALARI.demoOchiqVariantlar} ta variant ochiq.`;
+
             if (isPremium) {
                 document.getElementById('headerStatusBadge').textContent = "💎 Premium";
                 document.getElementById('headerStatusBadge').className = "px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40";
                 document.getElementById('premiumPromoBanner').classList.add('hidden');
-                document.getElementById('card1Badge').textContent = "💎 21 ta mavzu ochiq";
-                document.getElementById('card2Badge').textContent = "💎 15 ta bo'lim ochiq";
-                document.getElementById('card3Badge').textContent = "💎 70 ta variant ochiq";
-                document.getElementById('topicsSubDesc').textContent = "Sizda Premium faol — barcha 21 ta mavzu to'liq ochiq!";
-                document.getElementById('specsSubDesc').textContent = "Sizda Premium faol — barcha 15 ta bo'lim to'liq ochiq!";
-                document.getElementById('variantsSubDesc').textContent = "Sizda Premium faol — barcha 70 ta variant to'liq ochiq!";
+                document.getElementById('card1Badge').textContent = `💎 ${tCount} ta mavzu ochiq`;
+                document.getElementById('card2Badge').textContent = `💎 ${sCount} ta bo'lim ochiq`;
+                document.getElementById('card3Badge').textContent = `💎 ${vCount} ta variant ochiq`;
+                document.getElementById('topicsSubDesc').textContent = `Sizda Premium faol — barcha ${tCount} ta mavzu to'liq ochiq!`;
+                document.getElementById('specsSubDesc').textContent = `Sizda Premium faol — barcha ${sCount} ta bo'lim to'liq ochiq!`;
+                document.getElementById('variantsSubDesc').textContent = `${timeLabel} taymer • Sizda Premium faol — barcha ${vCount} ta variant to'liq ochiq!`;
                 document.getElementById('modalPlanBadge').textContent = "💎 Premium rejim (1 yilga faol)";
                 document.getElementById('modalPlanBadge').className = "mt-1 inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold";
                 document.getElementById('modalBuyPremiumBtn').classList.add('hidden');
@@ -771,7 +878,8 @@
         }
 
         function getCardProgress(key) {
-            const totalQ = SAVOLLAR_BAZASI.length;
+            const qList = getQuizQuestions(key);
+            const totalQ = qList.length;
             const entry = progressMap[key];
             if (!entry) {
                 return { solved: 0, correct: 0, total: totalQ, answers: new Array(totalQ).fill(null) };
@@ -780,7 +888,7 @@
                 ? entry.answers
                 : new Array(totalQ).fill(null);
             const solved = answers.filter(a => a !== null).length;
-            const correct = answers.filter((a, idx) => a === SAVOLLAR_BAZASI[idx].togriJavob).length;
+            const correct = answers.filter((a, idx) => a === qList[idx].togriJavob).length;
             return { solved, correct, total: totalQ, answers };
         }
 
@@ -828,13 +936,13 @@
             document.getElementById('modalTotalCorrect').textContent = `${totalCorrect} ta`;
             document.getElementById('modalTotalWrong').textContent = `${totalWrong} ta`;
 
-            document.getElementById('stat2026Count').textContent = `${topicsDone} / 21`;
+            document.getElementById('stat2026Count').textContent = `${topicsDone} / ${MAVZULAR_21_ROYXATI.length}`;
             document.getElementById('stat2026Sub').textContent = `To'g'ri: ${topicsCorrect} ta (${topicsCorrect * 2} ball)`;
 
-            document.getElementById('statAttCount').textContent = `${specsDone} / 15`;
+            document.getElementById('statAttCount').textContent = `${specsDone} / ${ATTESTATSIYA_15_ROYXATI.length}`;
             document.getElementById('statAttSub').textContent = `To'g'ri: ${specsCorrect} ta (${specsCorrect * 2} ball)`;
 
-            document.getElementById('statVarCount').textContent = `${varsDone} / 70`;
+            document.getElementById('statVarCount').textContent = `${varsDone} / ${PLATFORM_SOZLAMALARI.variantlarSoni}`;
             document.getElementById('statVarSub').textContent = `To'g'ri: ${varsCorrect} ta (${varsCorrect * 2} ball)`;
         }
 
@@ -873,58 +981,14 @@
         }
 
         // =====================================================
-        // 5. MAVZULAR VA BO'LIMLAR RO'YXATI
-        // =====================================================
-        const topics21Data = [
-            "1-mavzu: Iqtisodiyotga kirish. Ehtiyojlar va resurslar cheklanganligi",
-            "2-mavzu: Muqobil qiymat va Ishlab chiqarish imkoniyatlari egri chizig'i (PPF)",
-            "3-mavzu: Iqtisodiy tizimlar va mulkchilik shakllari",
-            "4-mavzu: Bozor mexanizmi: Talab va Taklif qonuni hamda muvozanat narx",
-            "5-mavzu: Talab va taklif elastikligi (Narx, daromad va kesishgan elastiklik)",
-            "6-mavzu: Iste'molchi xulq-atvori: Umumiy va chekli naflilik (TU, MU)",
-            "7-mavzu: Korxona xarajatlari (FC, VC, TC, MC) va foyda maksimizatsiyasi",
-            "8-mavzu: Raqobat turlari: Mukammal raqobat, Monopoliya va Oligopoliya",
-            "9-mavzu: Ishlab chiqarish omillari bozori: Ish haqi, Renta va Foiz",
-            "10-mavzu: Milliy hisoblar tizimi: Nominal va Real YaIM (GDP) hamda deflyator",
-            "11-mavzu: Yalpi talab (AD) va Yalpi taklif (AS) makroiqtisodiy muvozanati",
-            "12-mavzu: Iste'mol funksiyasi (MPC, MPS) va Keyns xarajatlar multiplikatori",
-            "13-mavzu: Iqtisodiy sikllar, Ishsizlik turlari va Ouken qonuni masalalari",
-            "14-mavzu: Pul muomalasi qonuni, Fisher tenglamasi (MV=PQ) va Inflyatsiya",
-            "15-mavzu: Bank tizimi, Markaziy bank siyosati va pul multiplikatori",
-            "16-mavzu: Davlat byudjeti, Soliq tizimi va Laffer egri chizig'i",
-            "17-mavzu: Daromadlar tengsizligi, Lorens egri chizig'i va Jini koeffitsienti",
-            "18-mavzu: Xalqaro savdo: Mutlaq va qiyosiy ustunlik hamda bojxona tariflari",
-            "19-mavzu: Valyuta kurslari, Xarid qobiliyati pariteti va To'lov balansi",
-            "20-mavzu: Qimmatli qog'ozlar bozori (Aksiya, Obligatsiya), Menejment va Marketing",
-            "21-mavzu: Attestatsiya blok imtihoni (kompleks iqtisodiy sinov 2027)"
-        ];
-
-        const specs15Data = [
-            "1.1. Iqtisodiy nazariya asoslari, ehtiyojlar va PPF egri chizig'i",
-            "1.2. Iqtisodiy tizimlar, mulkchilik va bozor infratuzilmasi",
-            "2.1. Talab va taklif qonuni, bozor muvozanati va taqchillik",
-            "2.2. Talab va taklif elastikligi hamda iste'molchi nafliligi",
-            "2.3. Korxona xarajatlari, amortizatsiya, tannarx va foyda",
-            "3.1. Raqobat va monopoliya, bozor tuzilmalari tahlili",
-            "3.2. Ishlab chiqarish omillari bozori: Ish haqi, renta va foiz",
-            "4.1. Milliy hisoblar tizimi: YaIM (GDP), YaMD va deflyator",
-            "4.2. Makroiqtisodiy muvozanat (AD-AS) va Keyns multiplikatori",
-            "4.3. Iqtisodiy sikllar, ishsizlik darajasi va Ouken qonuni",
-            "5.1. Pul muomalasi (Fisher tenglamasi), inflyatsiya va bank multiplikatori",
-            "5.2. Davlat byudjeti, soliq tizimi, Laffer va Lorens egri chiziqlari",
-            "6.1. Tadbirkorlik faoliyati, menejment, marketing va biznes-reja",
-            "6.2. Qimmatli qog'ozlar bozori: Aksiya kursi, obligatsiya va dividend",
-            "7.1. Jahon iqtisodiyoti, xalqaro savdo, valyuta kursi va to'lov balansi"
-        ];
-
-        // =====================================================
-        // 6. KARTOCHKALARNI CHIZISH
+        // 7. KARTOCHKALARNI CHIZISH
         // =====================================================
         let activeQIndex = 0;
         let activeQuizKey = 'topic_0';
         let activeQuizTitle = '';
+        let activeQuestionsList = STANDART_SAVOLLAR;
         let userAnswers = [];
-        let remainingSec = 60 * 60;
+        let remainingSec = PLATFORM_SOZLAMALARI.imtihonVaqtiDaqiqa * 60;
         let timerInterval = null;
         let lastSection = 'home';
 
@@ -1014,22 +1078,22 @@
         function openSection(sec) {
             lastSection = sec;
             if (sec === 'topics') {
-                document.getElementById('topicsGrid').innerHTML = topics21Data.map((title, idx) =>
-                    buildProgressCardHTML(`topic_${idx}`, title, isPremium || idx === 0)
+                document.getElementById('topicsGrid').innerHTML = MAVZULAR_21_ROYXATI.map((title, idx) =>
+                    buildProgressCardHTML(`topic_${idx}`, title, isPremium || idx < PLATFORM_SOZLAMALARI.demoOchiqMavzular)
                 ).join('');
                 showOnlyView('view-topics');
             } else if (sec === 'specs') {
-                document.getElementById('specsGrid').innerHTML = specs15Data.map((title, idx) =>
-                    buildProgressCardHTML(`spec_${idx}`, title, isPremium || idx === 0)
+                document.getElementById('specsGrid').innerHTML = ATTESTATSIYA_15_ROYXATI.map((title, idx) =>
+                    buildProgressCardHTML(`spec_${idx}`, title, isPremium || idx < PLATFORM_SOZLAMALARI.demoOchiqBolimlar)
                 ).join('');
                 showOnlyView('view-specs');
             } else if (sec === 'variants') {
-                document.getElementById('variantsGrid').innerHTML = Array.from({length: 70}, (_, i) => {
+                document.getElementById('variantsGrid').innerHTML = Array.from({length: PLATFORM_SOZLAMALARI.variantlarSoni}, (_, i) => {
                     const key = `var_${i + 1}`;
                     const p = getCardProgress(key);
                     const pct = p.total > 0 ? Math.min(100, Math.round((p.solved / p.total) * 100)) : 0;
                     const isFull = p.solved >= p.total && p.total > 0;
-                    const unlocked = isPremium || i < 3;
+                    const unlocked = isPremium || i < PLATFORM_SOZLAMALARI.demoOchiqVariantlar;
 
                     if (!unlocked) {
                         return `
@@ -1068,13 +1132,15 @@
         }
 
         // =====================================================
-        // 7. TEST YECHISH VA QAYTADAN BOSHLASH TIZIMI
+        // 8. TEST YECHISH VA QAYTADAN BOSHLASH TIZIMI
         // =====================================================
         function startQuiz(key, title) {
             activeQuizKey = key;
             activeQuizTitle = title || "Iqtisodiy Test";
+            activeQuestionsList = getQuizQuestions(key);
+
             document.getElementById('quizHeaderTitle').textContent = activeQuizTitle;
-            document.getElementById('quizContextBadge').textContent = `${SAVOLLAR_BAZASI.length} ta savol • 60 daqiqa`;
+            document.getElementById('quizContextBadge').textContent = `${activeQuestionsList.length} ta savol • ${PLATFORM_SOZLAMALARI.imtihonVaqtiMatni}`;
 
             const saved = getCardProgress(key);
             userAnswers = [...saved.answers];
@@ -1082,7 +1148,11 @@
             const firstUnanswered = userAnswers.findIndex(a => a === null);
             activeQIndex = firstUnanswered !== -1 ? firstUnanswered : 0;
 
-            remainingSec = 60 * 60;
+            remainingSec = PLATFORM_SOZLAMALARI.imtihonVaqtiDaqiqa * 60;
+            const initMin = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+            const initSec = String(remainingSec % 60).padStart(2, '0');
+            document.getElementById('quizTimerText').textContent = `${initMin}:${initSec}`;
+
             clearInterval(timerInterval);
             timerInterval = setInterval(() => {
                 if (remainingSec > 0) remainingSec--;
@@ -1096,12 +1166,12 @@
         }
 
         function restartCurrentQuiz() {
-            userAnswers = new Array(SAVOLLAR_BAZASI.length).fill(null);
+            userAnswers = new Array(activeQuestionsList.length).fill(null);
             activeQIndex = 0;
             progressMap[activeQuizKey] = {
                 solved: 0,
                 correct: 0,
-                total: SAVOLLAR_BAZASI.length,
+                total: activeQuestionsList.length,
                 answers: [...userAnswers]
             };
             saveProgressMap();
@@ -1118,8 +1188,8 @@
         }
 
         function renderActiveQuestion() {
-            const total = SAVOLLAR_BAZASI.length;
-            const q = SAVOLLAR_BAZASI[activeQIndex];
+            const total = activeQuestionsList.length;
+            const q = activeQuestionsList[activeQIndex];
 
             document.getElementById('qTopicTag').textContent = q.mavzu;
             document.getElementById('qCounterLabel').textContent = `Savol ${activeQIndex + 1} / ${total}`;
@@ -1134,7 +1204,7 @@
             }
 
             const answeredCount = userAnswers.filter(a => a !== null).length;
-            const correctCount = userAnswers.filter((a, i) => a === SAVOLLAR_BAZASI[i].togriJavob).length;
+            const correctCount = userAnswers.filter((a, i) => a === activeQuestionsList[i].togriJavob).length;
             const wrongCount = Math.max(0, answeredCount - correctCount);
             const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
 
@@ -1155,10 +1225,10 @@
             }
 
             const pillsBox = document.getElementById('quizNumberPills');
-            pillsBox.innerHTML = SAVOLLAR_BAZASI.map((_, idx) => {
+            pillsBox.innerHTML = activeQuestionsList.map((_, idx) => {
                 let cls = "bg-stone-100 dark:bg-emerald-950 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-emerald-800";
                 if (userAnswers[idx] !== null) {
-                    cls = userAnswers[idx] === SAVOLLAR_BAZASI[idx].togriJavob
+                    cls = userAnswers[idx] === activeQuestionsList[idx].togriJavob
                         ? "bg-emerald-600 text-white border-emerald-600"
                         : "bg-rose-600 text-white border-rose-600";
                 }
@@ -1198,11 +1268,11 @@
             userAnswers[activeQIndex] = idx;
 
             const solved = userAnswers.filter(a => a !== null).length;
-            const correct = userAnswers.filter((a, i) => a === SAVOLLAR_BAZASI[i].togriJavob).length;
+            const correct = userAnswers.filter((a, i) => a === activeQuestionsList[i].togriJavob).length;
             progressMap[activeQuizKey] = {
                 solved,
                 correct,
-                total: SAVOLLAR_BAZASI.length,
+                total: activeQuestionsList.length,
                 answers: [...userAnswers]
             };
             saveProgressMap();
@@ -1210,11 +1280,11 @@
         }
 
         function jumpToQ(idx) { activeQIndex = idx; renderActiveQuestion(); }
-        function nextQuizQ() { activeQIndex = (activeQIndex + 1) % SAVOLLAR_BAZASI.length; renderActiveQuestion(); }
-        function prevQuizQ() { activeQIndex = (activeQIndex - 1 + SAVOLLAR_BAZASI.length) % SAVOLLAR_BAZASI.length; renderActiveQuestion(); }
+        function nextQuizQ() { activeQIndex = (activeQIndex + 1) % activeQuestionsList.length; renderActiveQuestion(); }
+        function prevQuizQ() { activeQIndex = (activeQIndex - 1 + activeQuestionsList.length) % activeQuestionsList.length; renderActiveQuestion(); }
 
         // =====================================================
-        // 8. WINDOWS USLUBIDAGI TO'LIQ KALKULYATOR MANTIQI
+        // 9. WINDOWS USLUBIDAGI TO'LIQ KALKULYATOR MANTIQI
         // =====================================================
         let cCurrent = "0";
         let cPrev = null;
@@ -1383,7 +1453,6 @@
             updateCalcDisplay();
         }
 
-        // Kompyuter klaviaturasini ham qo'llab-quvvatlash
         document.addEventListener('keydown', (e) => {
             if (document.getElementById('calcModal').classList.contains('hidden')) return;
             if (e.key >= '0' && e.key <= '9') calcDigit(e.key);
@@ -1395,23 +1464,19 @@
         });
 
         // Boshlang'ich yuklash
-        applyPremiumUIState();
+        applyStaticTextsAndPremiumUI();
         syncProfileUI();
 
-
-        // 2. Sayt ochilishi bilan Telegram oynasini kattalashtirish
-    window.addEventListener('DOMContentLoaded', () => {
-      if (window.Telegram && window.Telegram.WebApp) {
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand(); // Oynani vertikaliga maksimal kengaytirish
-
-        // Yangi Telegram versiyalarida (Desktop va Mobile) 2-rasmdagidek to'liq ekranga o'tkazish:
-        if (tg.requestFullscreen) {
-          tg.requestFullscreen();
-        }
-      }
-    });
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.Telegram && window.Telegram.WebApp) {
+                const tg = window.Telegram.WebApp;
+                tg.ready();
+                tg.expand();
+                if (tg.requestFullscreen) {
+                    tg.requestFullscreen();
+                }
+            }
+        });
     </script>
 </body>
 </html>
